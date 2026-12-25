@@ -327,6 +327,8 @@ def pkg_check(title, thumb=None):
         good.append("فيه رقم (%s)" % "، ".join(nums[:3]))
     elif re.search(r"(19|20)\d{2}|1[34]\d{2}", norm(t)):
         good.append("فيه تاريخ")
+    elif CONCRETE.search(norm(t)):
+        good.append("فيه مقدار بالكلام (مليون/ألف/سنة) — الرقم الصريح أقوى")
     else:
         issues.append(("بدون رقم", "مفيش رقم ولا تاريخ ولا اسم — أسهل إصلاح مفرد"))
 
